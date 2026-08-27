@@ -1,90 +1,85 @@
-# SCRIBBLES
+# ✦ SCRIBBLES
 
-A modern, responsive note-taking web application designed for capturing thoughts, ideas, and reminders in a clean and focused environment.
+### A modern, personal note-taking experience built with vanilla JavaScript.
 
-SCRIBBLES combines practical JavaScript functionality with a polished dark interface, providing users with an organized space to create, manage, search, and personalize their notes.
+SCRIBBLES is a responsive note-taking web application designed to make capturing thoughts, ideas, and reminders simple, organized, and personal.
+
+It combines a polished dark interface with practical frontend functionality including note management, search, favorites, customization, filtering, and persistent browser storage.
 
 ---
 
-## Features
+## ✨ Features
 
-- Create new notes
-- Edit existing notes
-- Delete notes
-- Search notes by title or content
-- Mark notes as favorites
-- View all notes
-- View recent notes
-- View favorite notes
-- Persistent note storage using LocalStorage
-- Custom font selection
-- Multiple font sizes
-- Text color customization
-- Bold, italic, and underline formatting
-- Adjustable letter spacing
-- Adjustable line spacing
-- Character counter
+- 📝 Create, edit, and delete notes
+- 🔎 Search notes by title or content
+- ⭐ Mark notes as favorites
+- 🕐 View recently updated notes
+- 📌 Filter notes by All, Recent, and Favorites
+- 💾 Persistent storage with LocalStorage
+- 🎨 Customize text colors
+- 🔤 Multiple font styles and sizes
+- **B** Bold, *italic*, and underline formatting
+- ↔ Adjustable letter spacing
+- ↕ Adjustable line spacing
+- 🔢 Character counter
+- ⚡ Dynamic UI updates
+- 🔔 Toast notifications
+- ✅ Form validation
+- ⌨ Keyboard shortcuts
+- 📱 Responsive design
+- 🌙 Modern dark interface
+
+---
+
+## 🛠️ Tech Stack
+
+<p align="left">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="45" height="45" alt="HTML5"/>
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="45" height="45" alt="CSS3"/>
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="45" height="45" alt="JavaScript"/>
+
+</p>
+
+**HTML5** · **CSS3** · **JavaScript** · **LocalStorage**
+
+---
+
+## 🧠 What SCRIBBLES Demonstrates
+
+This project focuses on practical frontend development concepts rather than relying on frameworks.
+
+### JavaScript
+
+- DOM manipulation
+- Event handling
+- State management
+- Dynamic rendering
+- Search and filtering
 - Form validation
-- Toast notifications
-- Empty-state interface
-- Search no-results state
-- Responsive layout
-- Keyboard shortcuts
-- Modern dark UI
+- LocalStorage integration
+- Keyboard interactions
+
+### UI / UX
+
+- Responsive layouts
+- Empty states
+- Search states
+- Interactive controls
+- Modal interfaces
+- Toast feedback
+- Customizable content styling
+- Consistent dark UI system
 
 ---
 
-## Tech Stack
+## 💾 Data Persistence
 
-- HTML5
-- CSS3
-- JavaScript
-- LocalStorage
+SCRIBBLES currently uses **browser LocalStorage** for persistence.
 
----
-
-## Core Functionality
-
-### Note Management
-
-Users can create notes with a title and content. Existing notes can be edited or deleted whenever needed.
-
-### Search
-
-The search system dynamically filters notes based on their title and content.
-
-### Favorites
-
-Notes can be marked as favorites and accessed through the Favorites view.
-
-### Recent Notes
-
-The Recent view displays the latest updated notes to provide quick access to recently modified content.
-
-### Note Customization
-
-SCRIBBLES allows users to personalize their note content with:
-
-- Different fonts
-- Font sizes
-- Text colors
-- Bold text
-- Italic text
-- Underlined text
-- Letter spacing
-- Line spacing
-
-### Local Persistence
-
-Notes are stored in the browser using LocalStorage, allowing them to remain available after refreshing or reopening the application in the same browser and device.
-
----
-
-## LocalStorage
-
-SCRIBBLES currently uses browser-based LocalStorage rather than a backend database.
-
-The current storage schema version is:
+Notes are stored locally using the following storage key:
 
 ```text
-1.4.0
+scribbles_notes

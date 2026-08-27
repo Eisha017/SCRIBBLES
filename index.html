@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Scribbles — A premium notes application for capturing and organizing thoughts."
+    >
+
+    <title>Scribbles — Notes</title>
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lobster&family=Manrope:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SPLASH SCREEN
+    ====================================================== -->
+
+    <div
+        class="splash-screen"
+        id="splashScreen"
+    >
+
+        <div class="splash-orb splash-orb-one"></div>
+
+        <div class="splash-orb splash-orb-two"></div>
+
+
+        <div class="splash-content">
+
+            <div class="splash-logo-wrap">
+
+                <div class="splash-logo-ring"></div>
+
+                <div class="splash-logo">
+                    S
+                </div>
+
+            </div>
+
+
+            <div class="splash-wordmark">
+                SCRIBBLES
+            </div>
+
+
+            <p class="splash-tagline">
+                Your thoughts, captured.
+            </p>
+
+
+            <div class="splash-loading">
+
+                <div class="splash-loader">
+
+                    <span></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <span class="splash-version">
+            v1.4.0
+        </span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SIDEBAR TOGGLE
+    ====================================================== -->
+
+    <button
+        class="sidebar-toggle"
+        id="sidebarToggle"
+        type="button"
+        aria-label="Open sidebar"
+        title="Open sidebar"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+        aria-hidden="true"
+    >
+
+        <div class="sidebar-top">
+
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    S
+                </div>
+
+                <div class="brand-text">
+
+                    <span class="brand-name">
+                        SCRIBBLES
+                    </span>
+
+                    <span class="brand-tagline">
+                        Capture your thoughts
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLOSE -->
+
+           
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                type="button"
+                data-view="all"
+            >
+
+                <span class="nav-icon">
+                    ✦
+                </span>
+
+                <span class="nav-label">
+                    All Notes
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+                data-view="favorites"
+            >
+
+                <span class="nav-icon">
+                    ♡
+                </span>
+
+                <span class="nav-label">
+                    Favorites
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+                data-view="recent"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                <span class="nav-label">
+                    Recent
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <span>
+                SCRIBBLES
+            </span>
+
+            <span>
+                v1.4.0
+            </span>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+
+    <div class="app">
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="topbar">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        YOUR SPACE
+                    </span>
+
+                    <h1>
+                        Thoughts
+
+                    </h1>
+
+                    <p id="notesSubtitle">
+                        A quiet space for everything on your mind.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    id="createNoteBtn"
+                    type="button"
+                >
+
+                    <span class="btn-icon">
+                        +
+                    </span>
+
+                    Create Note
+
+                </button>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 SEARCH TOOLBAR
+            ================================================== -->
+
+            <section class="toolbar-section">
+
+
+                <div
+                    class="search-container"
+                    id="searchContainer"
+                >
+
+                    <button
+                        class="search-toggle"
+                        id="searchToggle"
+                        type="button"
+                        aria-label="Open search"
+                        title="Search notes"
+                    >
+                        ⌕
+                    </button>
+
+
+                    <div class="search-field">
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search your notes..."
+                            autocomplete="off"
+                        >
+
+                        <button
+                            class="search-clear"
+                            id="searchClear"
+                            type="button"
+                            aria-label="Clear search"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="notes-stat">
+
+                    <span id="noteCount">
+                        0
+                    </span>
+
+                    <span>
+                        notes
+                    </span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 NOTES
+            ================================================== -->
+
+            <section class="notes-section">
+
+                <div
+                    class="notes-grid"
+                    id="notesGrid"
+                ></div>
+
+
+                <!-- EMPTY -->
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <div class="empty-icon">
+                        ✦
+                    </div>
+
+                    <h2>
+                        Nothing here yet
+                    </h2>
+
+                    <p>
+                        Start capturing your thoughts,
+                        ideas and reminders by creating
+                        your first note.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        id="emptyCreateBtn"
+                        type="button"
+                    >
+
+                        <span class="btn-icon">
+                            +
+                        </span>
+
+                        Create Your First Note
+
+                    </button>
+
+                </div>
+
+
+                <!-- NO RESULTS -->
+
+                <div
+                    class="empty-state"
+                    id="noResults"
+                    hidden
+                >
+
+                    <div class="empty-icon">
+                        ⌕
+                    </div>
+
+                    <h2>
+                        No notes found
+                    </h2>
+
+                    <p>
+                        Try searching with another
+                        title or keyword.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         NOTE MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="noteModal"
+        hidden
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="modal-eyebrow">
+                        SCRIBBLES EDITOR
+                    </span>
+
+                    <h2 id="modalTitle">
+                        Create Note
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="modal-close"
+                    id="closeModalBtn"
+                    type="button"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form
+                id="noteForm"
+                novalidate
+            >
+
+
+                <!-- TITLE -->
+
+                <div class="form-group">
+
+                    <label for="noteTitle">
+                        Note Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        maxlength="120"
+                        placeholder="Give your note a title..."
+                        autocomplete="off"
+                    >
+
+                    <div
+                        class="form-error"
+                        id="titleError"
+                    ></div>
+
+                </div>
+
+
+
+                <!-- CONTENT -->
+
+                <div class="form-group">
+
+                    <div class="label-row">
+
+                        <label for="noteContent">
+                            Your Note
+                        </label>
+
+                        <span id="characterCount">
+                            0 characters
+                        </span>
+
+                    </div>
+
+
+                    <div class="editor-wrapper">
+
+
+                        <!-- EDITOR TOOLBAR -->
+
+                        <div class="editor-toolbar">
+
+
+                            <!-- FONT -->
+
+                            <div class="toolbar-control">
+
+                                <label for="fontSelector">
+                                    Font
+                                </label>
+
+                                <select id="fontSelector">
+
+                                    <option value="manrope">
+                                        Manrope
+                                    </option>
+
+                                    <option value="inter">
+                                        Inter
+                                    </option>
+
+                                    <option value="dm-sans">
+                                        DM Sans
+                                    </option>
+
+                                    <option value="poppins">
+                                        Poppins
+                                    </option>
+
+                                    <option value="merriweather">
+                                        Merriweather
+                                    </option>
+
+                                    <option value="lobster">
+                                        Lobster
+                                    </option>
+
+                                    <option value="dancing">
+                                        Dancing Script
+                                    </option>
+
+                                    <option value="caveat">
+                                        Caveat
+                                    </option>
+
+                                    <option value="pacifico">
+                                        Pacifico
+                                    </option>
+
+                                    <option value="mono">
+                                        JetBrains Mono
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="toolbar-divider"></div>
+
+
+                            <!-- SIZE -->
+
+                            <div class="toolbar-control">
+
+                                <label for="fontSizeSelector">
+                                    Size
+                                </label>
+
+                                <select id="fontSizeSelector">
+
+                                    <option value="small">
+                                        Small
+                                    </option>
+
+                                    <option
+                                        value="normal"
+                                        selected
+                                    >
+                                        Normal
+                                    </option>
+
+                                    <option value="medium">
+                                        Medium
+                                    </option>
+
+                                    <option value="large">
+                                        Large
+                                    </option>
+
+                                    <option value="xl">
+                                        XL
+                                    </option>
+
+                                    <option value="display">
+                                        Display
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="toolbar-divider"></div>
+
+
+                            <!-- COLOR -->
+
+                            <div class="color-picker-wrapper">
+
+                                <button
+                                    class="color-picker-btn"
+                                    id="colorPickerBtn"
+                                    type="button"
+                                    aria-expanded="false"
+                                >
+
+                                    <span
+                                        class="color-preview"
+                                        id="colorPreview"
+                                    ></span>
+
+                                    <span>
+                                        Color
+                                    </span>
+
+                                    <span>
+                                        ▾
+                                    </span>
+
+                                </button>
+
+
+                                <div
+                                    class="color-menu"
+                                    id="colorMenu"
+                                    hidden
+                                >
+
+                                    <button
+                                        class="color-option default selected"
+                                        type="button"
+                                        data-color="default"
+                                    ></button>
+
+                                    <button
+                                        class="color-option lavender"
+                                        type="button"
+                                        data-color="lavender"
+                                    ></button>
+
+                                    <button
+                                        class="color-option blue"
+                                        type="button"
+                                        data-color="blue"
+                                    ></button>
+
+                                    <button
+                                        class="color-option green"
+                                        type="button"
+                                        data-color="green"
+                                    ></button>
+
+                                    <button
+                                        class="color-option peach"
+                                        type="button"
+                                        data-color="peach"
+                                    ></button>
+
+                                    <button
+                                        class="color-option rose"
+                                        type="button"
+                                        data-color="rose"
+                                    ></button>
+
+                                    <button
+                                        class="color-option white"
+                                        type="button"
+                                        data-color="white"
+                                    ></button>
+
+                                    <button
+                                        class="color-option gray"
+                                        type="button"
+                                        data-color="gray"
+                                    ></button>
+
+                                    <button
+                                        class="color-option yellow"
+                                        type="button"
+                                        data-color="yellow"
+                                    ></button>
+
+                                    <button
+                                        class="color-option cyan"
+                                        type="button"
+                                        data-color="cyan"
+                                    ></button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="toolbar-divider"></div>
+
+
+                            <!-- LETTER SPACING -->
+
+                            <div class="toolbar-control">
+
+                                <label for="letterSpacingSelector">
+                                    Letter
+                                </label>
+
+                                <select id="letterSpacingSelector">
+
+                                    <option value="tight">
+                                        Tight
+                                    </option>
+
+                                    <option
+                                        value="normal"
+                                        selected
+                                    >
+                                        Normal
+                                    </option>
+
+                                    <option value="wide">
+                                        Wide
+                                    </option>
+
+                                    <option value="extra-wide">
+                                        Extra Wide
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="toolbar-divider"></div>
+
+
+                            <!-- LINE SPACING -->
+
+                            <div class="toolbar-control">
+
+                                <label for="lineSpacingSelector">
+                                    Lines
+                                </label>
+
+                                <select id="lineSpacingSelector">
+
+                                    <option value="compact">
+                                        Compact
+                                    </option>
+
+                                    <option
+                                        value="normal"
+                                        selected
+                                    >
+                                        Normal
+                                    </option>
+
+                                    <option value="relaxed">
+                                        Relaxed
+                                    </option>
+
+                                    <option value="spacious">
+                                        Spacious
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="toolbar-divider"></div>
+
+
+                            <!-- FORMATTING -->
+
+                            <button
+                                class="format-btn"
+                                id="boldBtn"
+                                type="button"
+                            >
+                                B
+                            </button>
+
+                            <button
+                                class="format-btn italic"
+                                id="italicBtn"
+                                type="button"
+                            >
+                                I
+                            </button>
+
+                            <button
+                                class="format-btn underline"
+                                id="underlineBtn"
+                                type="button"
+                            >
+                                U
+                            </button>
+
+                        </div>
+
+
+                        <textarea
+                            id="noteContent"
+                            maxlength="10000"
+                            placeholder="Start writing your thoughts..."
+                            spellcheck="true"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div
+                        class="form-error"
+                        id="contentError"
+                    ></div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="modal-actions">
+
+                    <button
+                        class="secondary-btn"
+                        id="cancelBtn"
+                        type="button"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        class="primary-btn"
+                        type="submit"
+                    >
+
+                        <span>
+                            ✓
+                        </span>
+
+                        <span id="saveButtonText">
+                            Save Note
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         DELETE MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+        hidden
+    >
+
+        <div class="modal delete-modal">
+
+            <div class="delete-icon">
+                ×
+            </div>
+
+            <h2>
+                Delete this note?
+            </h2>
+
+            <p>
+                This action cannot be undone.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    class="secondary-btn"
+                    id="cancelDeleteBtn"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="danger-btn"
+                    id="confirmDeleteBtn"
+                    type="button"
+                >
+                    Delete Note
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <span class="toast-icon">
+            ✓
+        </span>
+
+        <span id="toastMessage">
+            Note saved.
+        </span>
+
+    </div>
+
+
+
+    <script
+        type="module"
+        src="js/app.js"
+    ></script>
+
+</body>
+
+</html>
